@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Sai-portfolio | Full-Stack Lead</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #020207;
+            font-family: 'Inter', sans-serif;
+            color: #EFF3FC;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* animated aurora background */
+        .aurora {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(ellipse at 30% 40%, #0a0f1f, #010105);
+        }
+        .aurora::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 80% 20%, rgba(45, 212, 191, 0.12), transparent 70%),
+                        radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.08), transparent 70%);
+            animation: auroraMove 14s infinite alternate;
+        }
+        @keyframes auroraMove {
+            0% { opacity: 0.4; transform: scale(1);}
+            100% { opacity: 1; transform: scale(1.08);}
+        }
+
+        /* glass navigation */
+        .glass-nav {
+            position: fixed;
+            top: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 88%;
+            max-width: 1250px;
+            background: rgba(8, 12, 25, 0.7);
+            backdrop-filter: blur(20px);
+            border-radius: 80px;
+            padding: 0.7rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border: 1px solid rgba(45, 212, 191, 0.25);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+        .logo {
+            font-size: 1.55rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #2dd4bf, #a7f0e6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: #cbd9f0;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            position: relative;
+        }
+        .nav-links a:hover, .nav-links a.active-nav {
+            color: #2dd4bf;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: #2dd4bf;
+            transition: 0.3s;
+        }
+        .nav-links a:hover::after, .nav-links a.active-nav::after {
+            width: 100%;
+        }
+        .mobile-menu {
+            display: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: #2dd4bf;
+        }
+
+        /* sections */
+        section {
+            padding: 110px 6% 90px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .section-container {
+            max-width: 1350px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #fff, #2dd4bf);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            border-left: 5px solid #2dd4bf;
+            padding-left: 28px;
+        }
+
+        /* Hero premium */
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 3rem;
+            justify-content: space-between;
+        }
+        .hero-content {
+            flex: 1.4;
+        }
+        .hero-badge {
+            background: rgba(45,212,191,0.12);
+            backdrop-filter: blur(8px);
+            display: inline-flex;
+            gap: 10px;
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid rgba(45,212,191,0.5);
+            margin-bottom: 1.2rem;
+        }
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #fff, #9efff0, #2dd4bf);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero-typing {
+            font-size: 1.4rem;
+            margin: 1rem 0 0.8rem;
+            font-weight: 500;
+            color: #2dd4bf;
+        }
+        .hero-desc {
+            color: #b4c7e7;
+            max-width: 550px;
+            line-height: 1.5;
+            margin-bottom: 2rem;
+        }
+        .photo-frame {
+            flex: 1;
+            background: rgba(12, 20, 30, 0.5);
+            backdrop-filter: blur(16px);
+            border-radius: 2rem;
+            padding: 1.2rem;
+            border: 1px solid rgba(45,212,191,0.4);
+            text-align: center;
+        }
+        .profile-pic {
+            width: 260px;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #2dd4bf;
+            box-shadow: 0 0 30px rgba(45,212,191,0.3);
+        }
+        .upload-trigger {
+            margin-top: 12px;
+            background: #1e2f3c;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            display: inline-flex;
+            gap: 8px;
+            transition: 0.2s;
+        }
+        .upload-trigger:hover {
+            background: #2dd4bf;
+            color: #020207;
+        }
+
+        /* buttons group */
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .btn-primary {
+            background: linear-gradient(95deg, #2dd4bf, #1c9c8a);
+            color: #020207;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #2dd4bf;
+            color: #2dd4bf;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .btn-outline:hover {
+            background: rgba(45,212,191,0.1);
+            transform: translateY(-2px);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(45,212,191,0.3);
+        }
+        .whatsapp-btn {
+            background: #25D366;
+            color: #0a0c10;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 700;
+            display: inline-flex;
+            gap: 10px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .whatsapp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37,211,102,0.3);
+        }
+        .email-btn {
+            background: linear-gradient(95deg, #ea4335, #c5221f);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 700;
+            display: inline-flex;
+            gap: 10px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .email-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(234,67,53,0.3);
+        }
+
+        /* Cards modern */
+        .exp-grid, .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        .glass-card {
+            background: rgba(12, 20, 30, 0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            padding: 1.8rem;
+            border: 1px solid rgba(45,212,191,0.2);
+            transition: all 0.35s;
+        }
+        .glass-card:hover {
+            transform: translateY(-8px);
+            border-color: #2dd4bf;
+            background: rgba(18, 28, 40, 0.8);
+        }
+        .skill-badge {
+            background: #10212b;
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            margin: 0.3rem 0.2rem;
+            border-left: 2px solid #2dd4bf;
+        }
+
+        /* Resume Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(12px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: #0e1622;
+            width: 85%;
+            max-width: 750px;
+            max-height: 85vh;
+            border-radius: 2rem;
+            padding: 2rem;
+            position: relative;
+            border: 1px solid #2dd4bf;
+            overflow-y: auto;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.5);
+        }
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #2dd4bf;
+        }
+        .resume-content h3 {
+            color: #2dd4bf;
+            margin: 1rem 0 0.5rem;
+        }
+        .resume-content p {
+            margin-bottom: 0.5rem;
+            color: #cbd5e6;
+        }
+        hr {
+            border-color: #2a3a44;
+            margin: 1rem 0;
+        }
+
+        /* clickable contact items */
+        .contact-link {
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: #cbd5e6;
+        }
+        .contact-link:hover {
+            color: #2dd4bf;
+            transform: translateX(5px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.75rem;
+            border-top: 1px solid rgba(45,212,191,0.2);
+        }
+        @media (max-width: 850px) {
+            .glass-nav { width: 94%; padding: 0.6rem 1.2rem; }
+            .nav-links { display: none; }
+            .mobile-menu { display: block; }
+            .nav-links.mobile-open { display: flex; flex-direction: column; position: absolute; top: 70px; left: 0; width: 100%; background: #0a101cd9; backdrop-filter: blur(20px); border-radius: 2rem; padding: 1.2rem; gap: 1rem; align-items: center; }
+            .hero-content h1 { font-size: 2.3rem; }
+            .profile-pic { width: 180px; height: 180px; }
+            .section-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="aurora"></div>
+
+<!-- Navigation -->
+<div class="glass-nav" id="navbar">
+    <div class="logo"><i class="fas fa-user"></i>&nbsp;Gurudatta sai Goli</div>
+    <div class="nav-links" id="navLinks">
+        <a href="#home" class="nav-item active-nav"> Home</a>
+        <a href="#resume" class="nav-item">Experience</a>
+        <a href="#projects" class="nav-item">Projects</a>
+        <a href="#contact" class="nav-item">Contact</a>
+    </div>
+    <div class="mobile-menu" id="mobileMenuBtn"><i class="fas fa-bars"></i></div>
+</div>
+
+<!-- MODAL: Resume Viewer -->
+<div id="resumeModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div class="resume-content">
+            <h2 style="color:#2dd4bf; margin-bottom:0.5rem;"> Gurudatta Sai Goli</h2>
+            <p><i class="fas fa-envelope"></i> goligurudattasai1601@gmail.com | <i class="fas fa-phone"></i> +91 8074448288</p>
+            <hr>
+            <h3> Education</h3>
+            <p><strong>B.Tech (ECE)</strong> — KKR&KSR Institute (2020-2024) | CGPA: 8.0/10</p>
+            <p><strong>Intermediate (MPC)</strong> — Sri Prathibha Jr. College | 7.2/10</p>
+            <p><strong>SSC</strong> — Z.P.H.S High School | 9.7/10</p>
+            <h3> Work Experience</h3>
+            <p><strong>Python Full Stack Developer & Technical Lead</strong> @ Ramana soft (Sep 2025 – Apr 2026)<br>➜ Led training, mentored 12+ interns, architected eCommerce & OTT platforms, REST APIs, RBAC, PostgreSQL, Agile workflows, Git, deployment.</p>
+            <p><strong>Python Developer Intern</strong> @ Ramana soft (Sep 2024 – Mar 2025)<br>➜ Built full-stack web apps, REST APIs, authentication, frontend with Bootstrap, Jinja, conducted technical workshops.</p>
+            <h3>Technical Skills</h3>
+            <p>Python, Django, REST APIs, JavaScript, HTML/CSS, Bootstrap, MySQL/PostgreSQL, Git/GitHub, Render/Vercel, IoT/Arduino, Figma</p>
+            <h3>Certifications</h3>
+            <p>Microsoft Azure, Embedded Systems Internship, NCC B-Certification, Python Course, Jeevan Kaushal Coordinator.</p>
+            <h3>Projects Highlight</h3>
+            <p>Smart Agriculture IoT, Certificate Management System, eCommerce Platform, OTT Application.</p>
+            <hr>
+            <p><i class="fab fa-github"></i> github.com/saigoli | <i class="fab fa-linkedin"></i> linkedin.com/in/gurudatta-sai</p>
+        </div>
+    </div>
+</div>
+
+<!-- ========= HOME SECTION ========= -->
+<section id="home">
+    <div class="section-container">
+        <div class="hero-grid" data-aos="fade-up" data-aos-duration="1000">
+            <div class="hero-content">
+                <span class="hero-badge"><i class="fas fa-code-branch"></i> Python • Django • Tech Lead</span>
+                <h1>Gurudatta Sai Goli</h1>
+                <div class="hero-typing" id="typedText"></div>
+                <p class="hero-desc">Full‑Stack Architect & Technical Lead with 1+ year at Ramana soft. I build intelligent platforms, mentor developers, and integrate IoT & AI into real‑world solutions.</p>
+                <div class="button-group">
+                    <button id="viewResumeBtn" class="btn-primary"><i class="fas fa-file-alt"></i> View Full Resume</button>
+                    <a href="https://github.com/guru-2003-sai" target="_blank" class="btn-outline"><i class="fab fa-github"></i> GitHub Profile</a>
+                    <a href="#" id="whatsappHeroBtn" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                </div>
+            </div>
+            <div class="photo-frame" data-aos="fade-left" data-aos-delay="200">
+                <img id="profileImageMain" class="profile-pic" src="https://ui-avatars.com/api/?background=10212b&color=2dd4bf&bold=true&size=200&name=Sai+G" alt="Profile">
+                <div>
+                    <input type="file" id="photoUploadMain" accept="image/*" style="display: none;">
+                    <div class="upload-trigger" id="uploadBtnMain"><i class="fas fa-camera"></i> Update Photo</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========= RESUME SECTION (Experience & Skills) ========= -->
+<section id="resume" style="background: radial-gradient(ellipse at 70% 30%, #03070f, #010004);">
+    <div class="section-container">
+        <h2 class="section-title" data-aos="fade-right">📋 Core Expertise</h2>
+        <div class="exp-grid" data-aos="fade-up">
+            <div class="glass-card">
+                <i class="fas fa-briefcase" style="font-size: 2rem; color: #2dd4bf;"></i>
+                <h3 style="margin: 0.8rem 0;">Work Experience</h3>
+                <div class="job-title" style="font-weight:700;">Python Full Stack Developer & Technical Lead</div>
+                <div class="date">Ramana soft | Sep 2025 – Apr 2026 · Hyderabad</div>
+                <p style="color:#cbdbe6;">➜ Led training & mentored 12+ interns on Django, REST APIs, full-stack architecture.<br>➜ Architected eCommerce & OTT platforms, RBAC, PostgreSQL integration.<br>➜ Implemented Agile workflows, Git, CI/CD pipelines, deployment on Render/Vercel.</p>
+                <div class="job-title" style="margin-top: 1rem;">Python Developer Intern</div>
+                <div class="date">Ramana soft | Sep 2024 – Mar 2025</div>
+                <p style="color:#cbdbe6;">➜ Built REST APIs, authentication, CRUD apps, frontend with Bootstrap, Jinja.<br>➜ Conducted technical workshops & hands-on sessions.</p>
+            </div>
+            <div class="glass-card">
+                <i class="fas fa-graduation-cap" style="font-size: 2rem; color: #2dd4bf;"></i>
+                <h3 style="margin: 0.8rem 0;">Education</h3>
+                <p><strong> B.Tech (ECE)</strong> — KKR&KSR Institute, 2020-2024 | CGPA: 8.0/10</p>
+                <p><strong> Intermediate (MPC)</strong> — Sri Prathibha Jr. College | 7.2/10</p>
+                <p><strong> SSC</strong> — Z.P.H.S High School | 9.7/10</p>
+                <div style="margin-top: 1rem;"><i class="fas fa-certificate" style="color:#2dd4bf;"></i> NCC B-Certification · Microsoft Azure · Embedded Systems Intern</div>
+                <div><i class="fas fa-users" style="color:#2dd4bf;"></i> Jeevan Kaushal Coordinator · Language Rep</div>
+            </div>
+            <div class="glass-card">
+                <i class="fas fa-microchip" style="font-size: 2rem; color: #2dd4bf;"></i>
+                <h3 style="margin: 0.8rem 0;">Tech Stack & Tools</h3>
+                <div>
+                    <span class="skill-badge">Python</span><span class="skill-badge">Django</span><span class="skill-badge">REST API</span>
+                    <span class="skill-badge">JavaScript</span><span class="skill-badge">HTML/CSS</span><span class="skill-badge">Bootstrap</span>
+                    <span class="skill-badge">MySQL/PostgreSQL</span><span class="skill-badge">Git/GitHub</span>
+                    <span class="skill-badge">Render/Vercel</span><span class="skill-badge">IoT/Arduino</span>
+                </div>
+                <p style="margin-top: 1.2rem;"><strong>Soft Skills:</strong> Technical Mentoring, Agile Leadership, Cross-team Collaboration, Problem Solving.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========= PROJECTS SECTION ========= -->
+<section id="projects">
+    <div class="section-container">
+        <h2 class="section-title" data-aos="fade-right"> Featured Projects</h2>
+        <div class="projects-grid" data-aos="fade-up">
+            <div class="glass-card">
+                <i class="fas fa-tractor fa-2x" style="color:#2dd4bf;"></i>
+                <h3>Smart Agriculture IoT</h3>
+                <p>End-to-end water management & crop protection using real-time sensors, data analytics. Reduced water waste by 30% in pilot tests.</p>
+                <div><span class="skill-badge">IoT</span><span class="skill-badge">Python</span><span class="skill-badge">Embedded C</span></div>
+            </div>
+            <div class="glass-card">
+                <i class="fas fa-certificate fa-2x" style="color:#2dd4bf;"></i>
+                <h3>Certificate Management System</h3>
+                <p>Automated Django app: dynamic templates, unique IDs, email validation, instant delivery. Reduced manual effort by 70%.</p>
+                <div><span class="skill-badge">Django</span><span class="skill-badge">MySQL</span><span class="skill-badge">JavaScript</span></div>
+            </div>
+            <div class="glass-card">
+                <i class="fas fa-store fa-2x" style="color:#2dd4bf;"></i>
+                <h3>eCommerce Platform</h3>
+                <p>Complete Django-based eCommerce with user auth, product catalog, cart, order management, payment simulation.</p>
+                <div><span class="skill-badge">Django</span><span class="skill-badge">Bootstrap</span><span class="skill-badge">PostgreSQL</span></div>
+            </div>
+        </div>
+        <div class="glass-card" style="margin-top: 2rem; text-align:center;" data-aos="fade-up">
+            <i class="fas fa-chalkboard-user"></i> <strong>Mentorship:</strong> Led internship cohorts, trained 10+ students in Python/Django, Git workflows, and real-time project deployment.
+        </div>
+    </div>
+</section>
+
+<!-- ========= CONTACT SECTION ========= -->
+<section id="contact" style="background: linear-gradient(125deg, #02070e, #000000);">
+    <div class="section-container">
+        <h2 class="section-title" data-aos="fade-right"> Let's Connect</h2>
+        <div class="glass-card" style="text-align:center; padding: 2.5rem;" data-aos="zoom-in">
+            <i class="fab fa-whatsapp" style="font-size: 3.5rem; color:#25D366;"></i>
+            <h3 style="margin: 1rem 0;">Get in Touch Directly</h3>
+            <p style="margin-bottom: 1rem;">Open for freelance, full‑time roles, or technical consulting. I respond within hours!</p>
+            <div class="button-group" style="justify-content: center;">
+                <a href="#" id="whatsappContactGlobal" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Me</a>
+                <!-- <a href="mailto:goligurudattasai1601@gmail.com" id="goligurudattasai1601@gmail.com" class="email-btn"><i class="fas fa-envelope"></i> Send Email</a> -->
+                <a href="https://github.com/guru-2003-sai" target="_blank" class="btn-outline"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+            <div style="margin-top: 2rem;">
+                <p><a href="mailto:goligurudattasai1601@gmail.com" id="emailLinkInline" class="contact-link" style="text-decoration:none;"><i class="fas fa-envelope" style="color:#2dd4bf;"></i> goligurudattasai1601@gmail.com</a></p>
+                <p><a href="tel:+918074448288" id="phoneLinkInline" class="contact-link" style="text-decoration:none;"><i class="fas fa-phone-alt" style="color:#2dd4bf;"></i> +91 8074448288</a></p>
+                <p><i class="fas fa-map-marker-alt" style="color:#2dd4bf;"></i> Andhra Pradesh, India</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2024 Gurudatta Sai Goli — Portfolio | Full-Stack Lead | <i class="fab fa-github"></i> https://github.com/guru-2003-sai</p>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+<script>
+    AOS.init({ duration: 800, once: true, offset: 100 });
+
+    new Typed('#typedText', {
+        strings: ['Full‑Stack Architect', 'Technical Lead & Mentor', 'Django & AI Integrator', 'Smart IoT Developer'],
+        typeSpeed: 65,
+        backSpeed: 45,
+        loop: true,
+    });
+
+    // Mobile menu
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const navLinksDiv = document.getElementById('navLinks');
+    mobileBtn.addEventListener('click', () => navLinksDiv.classList.toggle('mobile-open'));
+
+    // Active nav + close mobile on scroll
+    const sections = document.querySelectorAll('section');
+    const navItems = document.querySelectorAll('.nav-item');
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 250;
+            if (scrollY >= sectionTop) current = section.getAttribute('id');
+        });
+        navItems.forEach(link => {
+            link.classList.remove('active-nav');
+            if (link.getAttribute('href') === `#${current}`) link.classList.add('active-nav');
+        });
+        if (navLinksDiv.classList.contains('mobile-open')) navLinksDiv.classList.remove('mobile-open');
+    });
+
+    document.querySelectorAll('.nav-item').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const target = document.getElementById(targetId);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+
+    // ---------- RESUME MODAL ----------
+    const modal = document.getElementById('resumeModal');
+    const viewResumeBtn = document.getElementById('viewResumeBtn');
+    const closeModal = document.querySelector('.close-modal');
+    viewResumeBtn.addEventListener('click', () => modal.style.display = 'flex');
+    closeModal.addEventListener('click', () => modal.style.display = 'none');
+    window.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+
+    // WhatsApp integration - opens for everyone
+    const YOUR_WA_NUMBER = "918074448288";
+    const defaultMsg = "Hello Sai, I viewed your amazing portfolio! I'm interested in discussing opportunities/collaboration.";
+    const waLink = `https://wa.me/${YOUR_WA_NUMBER}?text=${encodeURIComponent(defaultMsg)}`;
+    document.getElementById('whatsappHeroBtn').href = waLink;
+    document.getElementById('whatsappContactGlobal').href = waLink;
+
+    // ---------- EMAIL REDIRECT (mailto link) ----------
+    const emailAddress = "https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox";
+    const emailSubject = "Inquiry from Portfolio";
+    const emailBody = "Hello Sai, I came across your portfolio and would like to connect with you.";
+    const mailtoLink = `mailto:${emailAddress}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+    
+    // Add email click handlers
+    const emailBtn = document.getElementById('emailContactBtn');
+    const emailInline = document.getElementById('emailLinkInline');
+    
+    function handleEmailClick(e) {
+        e.preventDefault();
+        window.location.href = mailtoLink;
+    }
+    
+    if (emailBtn) emailBtn.addEventListener('click', handleEmailClick);
+    if (emailInline) emailInline.addEventListener('click', handleEmailClick);
+    
+    // Phone number click handler (optional - opens dialer on mobile)
+    const phoneLink = document.getElementById('phoneLinkInline');
+    if (phoneLink) {
+        phoneLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.location.href = "tel:+918074448288";
+        });
+    }
+
+    // ---------- PERSISTENT IMAGE UPLOAD (stays after refresh) ----------
+    const photoInput = document.getElementById('photoUploadMain');
+    const uploadBtn = document.getElementById('uploadBtnMain');
+    const profileImg = document.getElementById('profileImageMain');
+    
+    // Load saved image from localStorage on page load (with fallback)
+    function loadSavedImage() {
+        const savedImg = localStorage.getItem('portfolioProfileImage');
+        if (savedImg && savedImg !== 'null' && savedImg.startsWith('data:image')) {
+            profileImg.src = savedImg;
+        } else {
+            // Keep default avatar if no saved image
+            profileImg.src = "https://ui-avatars.com/api/?background=10212b&color=2dd4bf&bold=true&size=200&name=Sai+G";
+        }
+    }
+    
+    loadSavedImage();
+    
+    // Handle image upload with compression for better localStorage handling
+    uploadBtn.addEventListener('click', () => photoInput.click());
+    photoInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file && file.type.startsWith('image/')) {
+            // Compress large images before saving to localStorage
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    // Compress image if too large
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    const maxWidth = 400;
+                    const maxHeight = 400;
+                    let width = img.width;
+                    let height = img.height;
+                    
+                    if (width > height) {
+                        if (width > maxWidth) {
+                            height = (height * maxWidth) / width;
+                            width = maxWidth;
+                        }
+                    } else {
+                        if (height > maxHeight) {
+                            width = (width * maxHeight) / height;
+                            height = maxHeight;
+                        }
+                    }
+                    
+                    canvas.width = width;
+                    canvas.height = height;
+                    ctx.drawImage(img, 0, 0, width, height);
+                    
+                    // Get compressed image as JPEG (smaller size)
+                    const compressedData = canvas.toDataURL('image/jpeg', 0.7);
+                    profileImg.src = compressedData;
+                    // Save compressed image to localStorage
+                    localStorage.setItem('portfolioProfileImage', compressedData);
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        } else if (file) {
+            alert('Please upload a valid image file (jpg, png, etc.)');
+        }
+    });
+
+    console.log("Professional Portfolio — Persistent Image Upload + Email Redirect + WhatsApp Ready");
+</script>
+</body>
+</html>
